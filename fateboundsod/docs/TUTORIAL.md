@@ -9,3 +9,5 @@ Database migration: `tutorial_one_time_free_pack` (applied through Supabase migr
 The server verifies a complete legal tutorial transcript, not human attention or bot resistance. Rewards are limited per account. Browser storage is a convenience, not proof of completion.
 
 The tutorial opens on a dedicated welcome page with the objective, card-stat guide and lesson roadmap. Each scene includes numbered actions, a sticky instruction strip, a result explanation, a rules reference and a retry control. Past completion never bypasses the welcome page; players can start again or view their existing reward. The lobby and header both link to Tutorial.
+
+Active lessons display in a fixed floating panel over the battlefield. Instructions, results, rules, retry and next controls stay together while the board scrolls. Move switches sides; Minimize reduces obstruction while retaining progress and the next-lesson button. Game dialogs appear above the panel.
