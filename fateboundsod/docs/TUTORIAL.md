@@ -7,3 +7,5 @@ Completion actions are saved locally so guests can sign in and return to `/tutor
 Database migration: `tutorial_one_time_free_pack` (applied through Supabase migration API). `tutorial_rewards` has RLS and no client grants; the RPC is invoker security and executable only by service_role. A rollback-only database test checks five-card delivery, unchanged tokens, idempotency and denied client RPC permissions. Local verification: `node scripts/test-tutorial.mjs`.
 
 The server verifies a complete legal tutorial transcript, not human attention or bot resistance. Rewards are limited per account. Browser storage is a convenience, not proof of completion.
+
+The tutorial opens on a dedicated welcome page with the objective, card-stat guide and lesson roadmap. Each scene includes numbered actions, a sticky instruction strip, a result explanation, a rules reference and a retry control. Past completion never bypasses the welcome page; players can start again or view their existing reward. The lobby and header both link to Tutorial.
