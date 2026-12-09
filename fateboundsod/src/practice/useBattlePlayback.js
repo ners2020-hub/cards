@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { playSound, stopEffects } from '../audio/gameAudio';
+import { animateAttack } from './attackVisual';
 
 // Present received snapshots in order; commit damage only after the attack lands.
 export function useBattlePlayback(setGame, setNotice) {
@@ -29,9 +30,8 @@ export function useBattlePlayback(setGame, setNotice) {
     if(token!==epoch.current)return;
     playSound('attack');
     if(source&&target&&!reduced){
-     const a=source.getBoundingClientRect(),b=target.getBoundingClientRect();
-     const dx=b.left+b.width/2-a.left-a.width/2,dy=b.top+b.height/2-a.top-a.height/2;
-     const anim=source.animate([{transform:'translate(0,0) scale(1)',zIndex:30},{transform:'translate(0,0) scale(1.12)',zIndex:30,offset:.2},{transform:`translate(${dx*.85}px,${dy*.85}px) scale(1.07)`,zIndex:30,offset:.65},{transform:'translate(0,0) scale(1)',zIndex:30}],{duration:1500,easing:'ease-in-out'});
+     // Animate outside the army scroll containers so the card cannot be clipped.
+     const anim=animateAttack(source,target);
      animations.current.add(anim);
      const finished=anim.finished.catch(()=>{});
      await pause(975);if(token!==epoch.current)return;playSound('impact');
